@@ -45,12 +45,12 @@ dialog::backdrop{background:#0008}.fm{padding:14px}.fm h2{margin:0 0 8px;font-si
 .logout-btn{color:var(--mu)!important}
 </style></head><body>
 <div class="login-screen" id="loginScreen">
-  <form class="login-card" id="loginForm" onsubmit="event.preventDefault(); if((document.getElementById('loginUser').value||'').trim().toLowerCase()==='admin'&&(document.getElementById('loginPass').value||'').trim()==='Tr402026'){sessionStorage.setItem('rmk-auth','1');document.getElementById('loginScreen').classList.add('hid');document.getElementById('app').classList.remove('hid');document.getElementById('loginPass').value='';}else{document.getElementById('loginError').textContent='Kullanıcı adı veya parola hatalı.'}; return false;">
+  <form class="login-card" id="loginForm">
     <h2>Giriş</h2>
     <p>Regülatör Montaj Kayıtları</p>
     <label>Kullanıcı adı<input id="loginUser" value="admin" autocomplete="username" required></label>
     <label>Parola<input id="loginPass" type="password" autocomplete="current-password" required></label>
-    <button class="btn" type="submit" onclick="event.preventDefault(); if((document.getElementById('loginUser').value||'').trim().toLowerCase()==='admin'&&(document.getElementById('loginPass').value||'').trim()==='Tr402026'){sessionStorage.setItem('rmk-auth','1');document.getElementById('loginScreen').classList.add('hid');document.getElementById('app').classList.remove('hid');document.getElementById('loginPass').value='';}else{document.getElementById('loginError').textContent='Kullanıcı adı veya parola hatalı.'};">Giriş yap</button>
+    <button class="btn" id="loginButton" type="submit">Giriş yap</button>
     <p class="login-error" id="loginError"></p>
   </form>
 </div>
@@ -161,6 +161,23 @@ $("#ls").onclick=async e=>{const ed=e.target.closest("[data-ed]"),dl=e.target.cl
 $("#ex").onclick=()=>{const text=cv===2?csvO():csv();const blob=new Blob([text],{type:"text/csv;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=(cv===2?"oring-degisimi-":"regulator-montaj-")+iso(new Date())+".csv";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 
 const adminPassword="Tr402026";
+function attemptLogin(){
+  const user=(document.getElementById("loginUser").value||"").trim().toLowerCase();
+  const pass=(document.getElementById("loginPass").value||"").trim();
+  if(user==="admin"&&pass===adminPassword){
+    sessionStorage.setItem("rmk-auth","1");
+    document.getElementById("loginScreen").classList.add("hid");
+    document.getElementById("app").classList.remove("hid");
+    document.getElementById("loginPass").value="";
+    document.getElementById("loginError").textContent="";
+  }else{
+    document.getElementById("loginError").textContent="Kullanıcı adı veya parola hatalı.";
+  }
+}
+document.getElementById("loginForm").addEventListener("submit",event=>{
+  event.preventDefault();
+  attemptLogin();
+});
 const supabaseUrl="https://mnixrduxluiuyllswkmj.supabase.co";
 const supabaseKey="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1uaXhyZHV4bHVpdXlsbHN3a21qIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyODA4MzQsImV4cCI6MjExMzg1NjgzNH0.7OpE6HWMkGeRXnMvTc9kx3Smuiz2w0Bm_VK_uXLXAu8";
 const supabaseHeaders={
