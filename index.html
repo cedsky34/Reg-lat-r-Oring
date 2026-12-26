@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Regülatör Montaj Kayıtları</title>
+<style>
+:root{--bg:#f3f6f8;--cd:#fff;--tx:#14202b;--mu:#5d6b78;--ln:#dbe2e8;--ac:#0b6e8a;--ax:#fff;--ok:#1b7f4b;--wa:#a8590a;--er:#b42318;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10171d;--cd:#18222b;--tx:#e8eef3;--mu:#97a6b3;--ln:#2a3844;--ac:#4cb8d6;--ax:#06222c;--ok:#4cc28a;--wa:#f0a64a;--er:#f2766b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10171d;--cd:#18222b;--tx:#e8eef3;--mu:#97a6b3;--ln:#2a3844;--ac:#4cb8d6;--ax:#06222c;--ok:#4cc28a;--wa:#f0a64a;--er:#f2766b;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:820px;margin:0 auto;padding:14px}
+h1{font-size:19px;margin:0}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.st{display:flex;gap:8px;margin:12px 0}.st div{flex:1;background:var(--cd);border:1px solid var(--ln);border-radius:10px;padding:8px 10px}
+.st b{display:block;font-size:20px}.st span{color:var(--mu);font-size:12px}
+button,select,input{font:inherit;color:inherit}
+.btn{background:var(--ac);color:var(--ax);border:0;border-radius:10px;padding:10px 14px;font-weight:600;cursor:pointer}
+.btn.g{background:transparent;color:var(--ac);border:1px solid var(--ln)}.btn.d{background:transparent;color:var(--er);border:1px solid var(--ln)}
+.bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.bar input{grid-column:1/3}
+input,select{width:100%;background:var(--cd);border:1px solid var(--ln);border-radius:10px;padding:10px;min-height:44px}
+.tg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chip{border:1px solid var(--ln);background:var(--cd);border-radius:99px;padding:6px 12px;cursor:pointer;font-size:13px}.chip.on{background:var(--ac);color:var(--ax);border-color:var(--ac)}
+details{background:var(--cd);border:1px solid var(--ln);border-radius:12px;margin-bottom:8px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:12px;display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center}
+summary::-webkit-details-marker{display:none}summary b{font-size:16px}summary small{color:var(--mu)}
+summary:after{content:"▾";grid-column:2;grid-row:1/3;color:var(--mu);transition:transform .15s}details[open] summary:after{transform:rotate(180deg)}
+.bd{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;border:1px solid currentColor;margin-left:6px;vertical-align:2px}
+.t0{color:var(--ok)}.t1{color:var(--ac)}.t2{color:var(--wa)}
+.pn{padding:0 12px 12px;border-top:1px solid var(--ln)}.pn h4{margin:12px 0 4px;font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 12px}dt{color:var(--mu)}dd{margin:0;font-weight:500;word-break:break-word}
+.ac{display:flex;gap:8px;margin-top:12px}
+dialog{width:min(560px,100%);max-height:94vh;border:0;border-radius:16px;padding:0;background:var(--bg);color:var(--tx)}
+dialog::backdrop{background:#0008}.fm{padding:14px}.fm h2{margin:0 0 8px;font-size:18px}
+.fs{background:var(--cd);border:1px solid var(--ln);border-radius:12px;padding:10px;margin-bottom:10px;display:grid;gap:10px}
+.fs>h3{margin:0;font-size:13px;color:var(--ac)}label{display:grid;gap:4px;font-size:13px;color:var(--mu)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sn{display:flex;gap:6px}.sn .chip{white-space:nowrap}
+.err input,.err select{border-color:var(--er)}.hid{display:none}
+.fa{position:sticky;bottom:0;display:flex;gap:8px;padding:10px 0 4px;background:var(--bg)}.fa .btn{flex:1}
+#ts{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:99;max-width:90%}
+.nt{background:var(--cd);border:1px solid var(--wa);color:var(--wa);padding:10px;border-radius:10px;margin-bottom:10px}.em{text-align:center;color:var(--mu);padding:30px}
+.login-screen{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:var(--bg)}
+.login-card{width:min(390px,100%);background:var(--cd);border:1px solid var(--ln);border-radius:16px;padding:22px;box-shadow:0 16px 50px #0002}
+.login-card h2{margin:0 0 6px}.login-card p{margin:0 0 16px;color:var(--mu)}
+.login-card label{margin-bottom:12px}.login-card .btn{width:100%;margin-top:4px}.login-error{min-height:20px;color:var(--er)!important;font-size:13px;margin:8px 0 0!important}
+#app.hid{display:none!important}
+.logout-btn{color:var(--mu)!important}
+</style></head><body>
+<div class="login-screen" id="loginScreen">
+  <form class="login-card" id="loginForm" onsubmit="event.preventDefault(); if((document.getElementById('loginUser').value||'').trim().toLowerCase()==='admin'&&(document.getElementById('loginPass').value||'').trim()==='Tr402026'){sessionStorage.setItem('rmk-auth','1');document.getElementById('loginScreen').classList.add('hid');document.getElementById('app').classList.remove('hid');document.getElementById('loginPass').value='';}else{document.getElementById('loginError').textContent='Kullanıcı adı veya parola hatalı.'}; return false;">
+    <h2>Giriş</h2>
+    <p>Regülatör Montaj Kayıtları</p>
+    <label>Kullanıcı adı<input id="loginUser" value="admin" autocomplete="username" required></label>
+    <label>Parola<input id="loginPass" type="password" autocomplete="current-password" required></label>
+    <button class="btn" type="submit" onclick="event.preventDefault(); if((document.getElementById('loginUser').value||'').trim().toLowerCase()==='admin'&&(document.getElementById('loginPass').value||'').trim()==='Tr402026'){sessionStorage.setItem('rmk-auth','1');document.getElementById('loginScreen').classList.add('hid');document.getElementById('app').classList.remove('hid');document.getElementById('loginPass').value='';}else{document.getElementById('loginError').textContent='Kullanıcı adı veya parola hatalı.'};">Giriş yap</button>
+    <p class="login-error" id="loginError"></p>
+  </form>
+</div>
+<div class="w hid" id="app">
+<div class="top"><h1>Regülatör Montaj Kayıtları</h1><div style="display:flex;gap:8px"><button class="btn g" id="ex">Excel’e aktar</button><button class="btn g logout-btn" id="logout">Çıkış</button><button class="btn" id="nw">+ Yeni kayıt</button></div></div>
+<div class="tg" id="tb"><button class="chip on" data-v="1">Montaj kayıtları</button><button class="chip" data-v="2">O-ring değişimi</button></div><div id="nt"></div><div id="v1"><div class="st"><div><b id="s1">–</b><span>Toplam</span></div><div><b id="s2">–</b><span>Bu ay</span></div><div><b id="s3">–</b><span>Bugün</span></div></div>
+<div class="bar"><input id="q" type="search" placeholder="Plaka, bağlantı nesnesi, seri no, personel ara…"><select id="fl"></select><select id="fp"></select></div>
+<div class="tg" id="tg"></div>
+<div id="ls"><div class="em">Yükleniyor…</div></div></div><div id="v2" class="hid"><div class="bar"><input id="oq" type="search" placeholder="Bağlantı nesnesi, marka, model ara…"></div><div id="ol"><div class="em">Yükleniyor…</div></div></div>
+</div>
+<dialog id="dg"><div class="fm" id="fm"></div></dialog>
+<div id="ts" class="hid"></div>
+<datalist id="pl"></datalist>
+<script>
+(function(){
+  const form=document.getElementById("loginForm");
+  const password="Tr402026";
+  if(!form)return;
+  form.addEventListener("submit",function(event){
+    event.preventDefault();
+    const user=(document.getElementById("loginUser").value||"").trim().toLowerCase();
+    const pass=(document.getElementById("loginPass").value||"").trim();
+    if(user==="admin"&&pass===password){
+      sessionStorage.setItem("rmk-auth","1");
+      document.getElementById("loginScreen").classList.add("hid");
+      document.getElementById("app").classList.remove("hid");
+      document.getElementById("loginPass").value="";
+    }else{
+      document.getElementById("loginError").textContent="Kullanıcı adı veya parola hatalı.";
+    }
+  });
+})();
+</script>
+<script>
+const L={"ARAÇ PLAKALARI": ["34 NRE 363", "34 HYV 570", "34 HZY 922", "34 FYM 167", "34 FYF 367", "34 RFV 894", "34 NRE 375", "34 FYF 369", "34 FYM 177", "34 HYV 386", "34 EFC 188", "34 HFC 823", "34 FUH 215", "34 EFC 534", "34 EFC 536", "34 FUH 046", "34 EFC 537", "34 NRE 333", "34 FYM 284", "34 NRE 348", "34 FYM 171", "34 FGS 527", "34 FCV 863", "34 FGV 564", "20 AIE 607", "34 RFV 837", "34 RFV 825"], "TAKILAN REGÜLATÖR TİPİ": ["S 21/25", "U 21/25", "S 21/50", "U 21/50", "S 300/45", "U 300/45", "S 300/145", "U 300/145", "S 21/6", "U 21/6", "S 21/12", "U 21/12"], "TAKILAN REGÜLATÖR MARKA": ["ESKA", "PİETRO FİORENTİNİ", "GİOTECH", "GAZKON", "A GAZ"], "TAKILAN REGÜLATÖR SERİ NO": ["VERİ GİRİŞ YAPACAĞIM", "OKUNMUYOR"], "TAKILAN REGÜLATÖR ÜRETİM YILI": ["2026", "2025", "2024", "2023", "2022", "2021", "2020", "2019", "2018", "2017", "2016", "2015", "2014", "2013", "2012", "2011", "2010", "2009", "2008", "2007", "2006", "2005", "ÇIKMA REGÜLATÖR"], "SÖKÜLEN REGÜLATÖR TİPİ": ["S 21/25", "U 21/25", "S 21/50", "U 21/50", "S 300/45", "U 300/45", "S 300/145", "U 300/145", "S 21/6", "U 21/6", "S 21/12", "U 21/12"], "SÖKÜLEN REGÜLATÖR MARKA": ["ESKA", "PİETRO FİORENTİNİ", "GİOTECH", "GAZKON", "A GAZ"], "SÖKÜLEN REGÜLATÖR SERİ NO": ["VERİ GİRİŞ YAPACAĞIM", "OKUNMUYOR"], "MONTAJ TİPİ": ["İLK MONTAJ", "DEĞİŞİM", "SÖKME"], "1. PERSONEL": ["ABDURRAHMAN AKDEMİR", "AHMET ALTIPARMAK", "AHMET ÇİMEN", "AHMET KATIRCIO", "AHMET SERT", "ALİ AKDAĞ", "ALİ OĞUZ MENTEŞ", "ALİ RIZA AYDIN", "ALİ YÜKSEL", "ALİHAN ESİN", "ANIL ÜNSAL", "BAYRAM ÖZKAN", "BERKAN KIYAK", "BURAK AYDOĞDU", "BURAK ÇETİN", "CAN BAŞYİĞİT", "CAN GEZGİN", "CÜNEYT SARGIN", "DURAN YAVUZ", "DURMUŞCAN KUTLUTÜRK", "EMRE KARATAŞ", "ERKAN AKYOL", "FATİH GÜVEN", "FATİH KAYMAKÇI", "FIRAT SARDOĞAN", "GÖKMEN EREN", "HABİB KILIK", "HALİL AKAY", "HALİL ÇETİN", "HALİL KIRBIYIK", "HARUN ÜNLÜ", "HASAN GÜNGÖR", "HÜSEYİN AVNİ ÖZDİLEK", "HÜSEYİN ÇAKIR", "HÜSEYİN ÖN", "HÜSEYİN SALUK", "HÜSEYİN TOZUN", "İBRAHİM KAKSAL", "İZZET TAŞÇI", "KAMİL BÜYÜKDAĞ", "KEMAL ÇAMOĞLU", "KEMAL ŞENTÜRK", "KERİM SARGIN", "MEHMET MUHAMMET ENER", "MEHMET MURAT ERDEM", "MEHMET ÖZDEMİR", "MEHMET SARABAT", "MEHMET TANER", "MERT YILMAZ", "METİN AKGÜN", "MUHAMMET TIKIR", "MUHAMMET YILDIRIM", "MUHARREM KOLDEMİR", "MUHİTTİN ZORLA", "MURAT GÜLER", "MURAT PAYAT", "MUSTAFA AYDIN", "MUSTAFA BAYRAM", "MUSTAFA SERİNLER", "MÜJDAT İZCİ", "NASUH TANRIVERDİ", "NİHAT ERGÜN", "ONUR ÇELİK", "OSMAN BARDAKÇIOĞLU", "OSMAN BATMAZ", "OSMAN ÇİZMECİ", "ÖMER İLKİNCİ", "ÖMER KAAN ÇEMEN", "ÖZGÜR GÜNAY", "RAHMİ TAHMAZ", "RAİF BEREKET", "RAMAZAN DOĞAN", "RAMAZAN IŞIK", "RAMAZAN İMER", "RAMAZAN KATIRCIO", "RAMAZAN SOYFİDAN", "RIDVAN DEMİRYÜREK", "RİFAT KOCABIYIKCI", "SADIK ALPEREN COZA", "SEFA ÇİFTÇİ", "TALHA TULUK", "TANER ELMAS", "VEYSEL ÖZCAN", "VOLKAN GANİ", "YASİN AĞIRCAN", "YASİN KANAL", "YASİN ŞENTÜRK", "YUNUS KURNAZ", "YÜCEL TEZBAŞARAN"], "2. PERSONEL": ["ABDURRAHMAN AKDEMİR", "AHMET ALTIPARMAK", "AHMET ÇİMEN", "AHMET KATIRCIO", "AHMET SERT", "ALİ AKDAĞ", "ALİ OĞUZ MENTEŞ", "ALİ RIZA AYDIN", "ALİ YÜKSEL", "ALİHAN ESİN", "ANIL ÜNSAL", "BAYRAM ÖZKAN", "BERKAN KIYAK", "BURAK AYDOĞDU", "BURAK ÇETİN", "CAN BAŞYİĞİT", "CAN GEZGİN", "CÜNEYT SARGIN", "DURAN YAVUZ", "DURMUŞCAN KUTLUTÜRK", "EMRE KARATAŞ", "ERKAN AKYOL", "FATİH GÜVEN", "FATİH KAYMAKÇI", "FIRAT SARDOĞAN", "GÖKMEN EREN", "HABİB KILIK", "HALİL AKAY", "HALİL ÇETİN", "HALİL KIRBIYIK", "HARUN ÜNLÜ", "HASAN GÜNGÖR", "HÜSEYİN AVNİ ÖZDİLEK", "HÜSEYİN ÇAKIR", "HÜSEYİN ÖN", "HÜSEYİN SALUK", "HÜSEYİN TOZUN", "İBRAHİM KAKSAL", "İZZET TAŞÇI", "KAMİL BÜYÜKDAĞ", "KEMAL ÇAMOĞLU", "KEMAL ŞENTÜRK", "KERİM SARGIN", "MEHMET MUHAMMET ENER", "MEHMET MURAT ERDEM", "MEHMET ÖZDEMİR", "MEHMET SARABAT", "MEHMET TANER", "MERT YILMAZ", "METİN AKGÜN", "MUHAMMET TIKIR", "MUHAMMET YILDIRIM", "MUHARREM KOLDEMİR", "MUHİTTİN ZORLA", "MURAT GÜLER", "MURAT PAYAT", "MUSTAFA AYDIN", "MUSTAFA BAYRAM", "MUSTAFA SERİNLER", "MÜJDAT İZCİ", "NASUH TANRIVERDİ", "NİHAT ERGÜN", "ONUR ÇELİK", "OSMAN BARDAKÇIOĞLU", "OSMAN BATMAZ", "OSMAN ÇİZMECİ", "ÖMER İLKİNCİ", "ÖMER KAAN ÇEMEN", "ÖZGÜR GÜNAY", "RAHMİ TAHMAZ", "RAİF BEREKET", "RAMAZAN DOĞAN", "RAMAZAN IŞIK", "RAMAZAN İMER", "RAMAZAN KATIRCIO", "RAMAZAN SOYFİDAN", "RIDVAN DEMİRYÜREK", "RİFAT KOCABIYIKCI", "SADIK ALPEREN COZA", "SEFA ÇİFTÇİ", "TALHA TULUK", "TANER ELMAS", "VEYSEL ÖZCAN", "VOLKAN GANİ", "YASİN AĞIRCAN", "YASİN KANAL", "YASİN ŞENTÜRK", "YUNUS KURNAZ", "YÜCEL TEZBAŞARAN"], "LOKASYON": ["MERKEZEFENDİ", "PAMUKKALE", "ACIPAYAM", "BAKLAN", "BOZKURT", "BULDAN", "ÇAL", "ÇAMELİ", "ÇARDAK", "ÇİVRİL", "HONAZ", "KALE", "SARAYKÖY", "SERİNHİSAR", "TAVAS"], "SÖKME / TAKMA NEDENİ": ["ARIZALI", "BASINÇ PROBLEMİ", "BİNA YIKIMI", "GİRİŞ-ÇIKIŞ REKORUNDA KAÇAK", "GÖVDE KAÇAĞI", "HASAR", "HATTA SU VAR", "İÇ KAÇAK MEVCUT", "PROJE DEĞİŞİKLİĞİ", "REKOR ARIZALI", "RELİEFTE KAÇAK", "SLAMSHUT ARIZASI", "YANGIN"], "YER TİPİ REGÜLATÖR MÜ": ["EVET", "HAYIR"]};
+const K=[["tarih","TARİH"],["nesne","BAĞLANTI NESNESİ"],["plaka","ARAÇ PLAKASI"],["tip","MONTAJ TİPİ"],["tTip","TAKILAN REGÜLATÖR TİPİ"],["tMarka","TAKILAN REGÜLATÖR MARKA"],["tSeri","TAKILAN REGÜLATÖR SERİ NO"],["tYil","TAKILAN REGÜLATÖR ÜRETİM YILI"],["sTip","SÖKÜLEN REGÜLATÖR TİPİ"],["sMarka","SÖKÜLEN REGÜLATÖR MARKA"],["sSeri","SÖKÜLEN REGÜLATÖR SERİ NO"],["p1","1. PERSONEL"],["p2","2. PERSONEL"],["ekip","EKİP ADI"],["lok","LOKASYON"],["neden","SÖKME / TAKMA NEDENİ"],["yer","YER TİPİ REGÜLATÖR MÜ"]];
+const EKIP=[...Array.from({length:20},(_,i)=>"DNZACL"+String(i+1).padStart(2,"0")),"DNZKZ01","DNZKZ02"],LB=Object.fromEntries(K),TIPS=L["MONTAJ TİPİ"],PER=L["1. PERSONEL"],YIL=L["TAKILAN REGÜLATÖR ÜRETİM YILI"].filter(x=>/^\d{4}$/.test(x));
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fd=i=>i?i.split("-").reverse().join("."):"",pad=n=>String(n).padStart(2,"0"),iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const up=s=>s.toLocaleUpperCase("tr-TR").trim();
+let recs=[],db=null,canW=true,canDel=true,ready=false,open=new Set(),ft="",editing=null;
+function toast(m,e){const t=$("#ts");t.textContent=m;t.classList.remove("hid");clearTimeout(t.h);t.h=setTimeout(()=>t.classList.add("hid"),e?4500:2200)}
+const opt=(l,v)=>'<option value="">Seçiniz</option>'+l.map(x=>`<option${x===v?" selected":""}>${esc(x)}</option>`).join("");
+const S=(k,l)=>`<label data-k="${k}">${LB[k]}<select id="f_${k}">${opt(l)}</select></label>`;
+const SN=k=>`<label data-k="${k}">${LB[k]}<span class="sn"><input id="f_${k}" autocapitalize="characters" autocomplete="off"><button type="button" class="chip" data-ok="${k}">Okunmuyor</button></span></label>`;
+function form(r){
+ r=r||{tarih:iso(new Date())};
+ $("#fm").innerHTML=`<h2>${editing?"Kaydı düzenle":"Yeni kayıt"}</h2>
+ <div class="fs"><h3>GENEL</h3><div class="g2"><label data-k="tarih">${LB.tarih}<input type="date" id="f_tarih"></label><label data-k="nesne">${LB.nesne}<input id="f_nesne" inputmode="numeric" autocomplete="off" placeholder="9 haneli"></label></div>
+ <label data-k="plaka">${LB.plaka}<input id="f_plaka" list="pl" autocomplete="off" autocapitalize="characters"></label>${S("tip",TIPS)}${S("lok",L["LOKASYON"])}</div>
+ <div class="fs hid" id="st"><h3>TAKILAN REGÜLATÖR</h3><div class="g2">${S("tTip",L["TAKILAN REGÜLATÖR TİPİ"])}${S("tMarka",L["TAKILAN REGÜLATÖR MARKA"])}</div><div class="g2">${SN("tSeri")}${S("tYil",YIL)}</div></div>
+ <div class="fs hid" id="ss"><h3>SÖKÜLEN REGÜLATÖR</h3><div class="g2">${S("sTip",L["SÖKÜLEN REGÜLATÖR TİPİ"])}${S("sMarka",L["SÖKÜLEN REGÜLATÖR MARKA"])}</div>${SN("sSeri")}</div>
+ <div class="fs"><h3>EKİP VE NEDEN</h3>${S("ekip",EKIP)}<div class="g2">${S("p1",PER)}${S("p2",PER)}</div>${S("neden",L["SÖKME / TAKMA NEDENİ"])}${S("yer",["EVET","HAYIR"])}</div>
+ <div class="fa"><button class="btn g" id="cx">Vazgeç</button><button class="btn" id="sv">Kaydet</button></div>`;
+ K.forEach(([k])=>{const e=$("#f_"+k);if(e&&r[k]!=null)e.value=r[k]});
+ const vis=()=>{const t=$("#f_tip").value;$("#st").classList.toggle("hid",!t||t==="SÖKME");$("#ss").classList.toggle("hid",!t||t==="İLK MONTAJ");document.querySelector("#fm [data-k=neden]").classList.toggle("hid",t==="İLK MONTAJ")};
+ $("#f_tip").onchange=vis;vis();
+ $("#f_plaka").onblur=e=>{let v=up(e.target.value).replace(/\s+/g," "),m=v.replace(/\s/g,"").match(/^(\d{2})([A-ZÇĞİÖŞÜ]{1,3})(\d{2,4})$/);e.target.value=m?m[1]+" "+m[2]+" "+m[3]:v};
+ $("#fm").onclick=e=>{const b=e.target.closest("[data-ok]");if(b){$("#f_"+b.dataset.ok).value="OKUNMUYOR"}};
+ $("#cx").onclick=()=>$("#dg").close();$("#sv").onclick=save;$("#dg").showModal();
+}
+function read(){const r={};K.forEach(([k])=>{const e=$("#f_"+k);r[k]=e?up(e.value||"").replace(/^$/,""):""});r.tarih=$("#f_tarih").value;
+ if(r.tip==="SÖKME")["tTip","tMarka","tSeri","tYil"].forEach(k=>r[k]="");if(r.tip==="İLK MONTAJ"){["sTip","sMarka","sSeri"].forEach(k=>r[k]="");r.neden=""}return r}
+async function save(){
+ const r=read(),need=["tarih","nesne","plaka","tip","lok","p1","yer","ekip"];
+ if(r.tip&&r.tip!=="SÖKME")need.push("tTip","tMarka","tSeri","tYil");if(r.tip&&r.tip!=="İLK MONTAJ")need.push("sTip","sMarka","sSeri");if(r.tip&&r.tip!=="İLK MONTAJ")need.push("neden");
+ document.querySelectorAll("#fm label").forEach(l=>l.classList.remove("err"));
+ const miss=need.filter(k=>!r[k]);miss.forEach(k=>document.querySelector(`#fm [data-k=${k}]`)?.classList.add("err"));
+ if(miss.length){toast("Eksik alanlar var: "+miss.map(k=>LB[k]).slice(0,3).join(", ")+(miss.length>3?"…":""),1);return}
+ if(!/^\d{9}$/.test(r.nesne)){document.querySelector("#fm [data-k=nesne]").classList.add("err");toast(/\D/.test(r.nesne)?"Bağlantı nesnesi yalnızca rakamlardan oluşmalı":"Bağlantı nesnesi tam 9 rakam olmalı ("+r.nesne.length+" rakam girildi)",1);return}
+ const old=recs.find(x=>x.id===editing),id=editing||Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+ r.olusturma=old?.olusturma||Date.now();
+ r.owner="admin";
+ try{$("#sv").disabled=true;await db.collection("kayitlar").doc(id).set(r);open.add(id);$("#dg").close();toast("Kaydedildi ✓")}
+ catch(e){$("#sv").disabled=false;toast("Kaydedilemedi. Bağlantıyı kontrol edip tekrar deneyin.",1)}
+}
+function filt(){const q=up(ft.q||"");return recs.filter(r=>(!ft.t||r.tip===ft.t)&&(!ft.l||r.lok===ft.l)&&(!ft.p||r.p1===ft.p||r.p2===ft.p)&&(!q||[r.plaka,r.nesne,r.tSeri,r.sSeri,r.p1,r.p2,r.ekip].some(v=>up(String(v||"")).includes(q)))).sort((a,b)=>(b.tarih||"").localeCompare(a.tarih||"")||(b.olusturma||0)-(a.olusturma||0))}
+const row=(a,b)=>b?`<dt>${a}</dt><dd>${esc(b)}</dd>`:"";
+function card(r){const ti=Math.max(0,TIPS.indexOf(r.tip));
+ const tk=[row("Tip",r.tTip),row("Marka",r.tMarka),row("Seri no",r.tSeri),row("Üretim yılı",r.tYil)].join(""),sk=[row("Tip",r.sTip),row("Marka",r.sMarka),row("Seri no",r.sSeri)].join("");
+ return `<details data-id="${r.id}"${open.has(r.id)?" open":""}><summary><span><b>${esc(r.plaka)}</b><span class="bd t${ti}">${esc(r.tip)}</span></span><small>${fd(r.tarih)} · ${esc(r.lok)} · ${esc(r.nesne)}</small></summary><div class="pn">
+ <h4>Genel</h4><dl>${row("Tarih",fd(r.tarih))}${row("Bağlantı nesnesi",r.nesne)}${row("Lokasyon",r.lok)}${row("Neden",r.neden)}${row("Yer tipi regülatör mü",r.yer)}${row("Ekip adı",r.ekip)}${row("1. personel",r.p1)}${row("2. personel",r.p2)}</dl>
+ ${tk?`<h4>Takılan regülatör</h4><dl>${tk}</dl>`:""}${sk?`<h4>Sökülen regülatör</h4><dl>${sk}</dl>`:""}
+ ${canW?`<div class="ac"><button class="btn g" data-ed="${r.id}">Düzenle</button>${canDel?`<button class="btn d" data-dl="${r.id}">Sil</button>`:""}</div>`:""}</div></details>`}
+function render(){
+ const n=new Date(),td=iso(n),mo=td.slice(0,7);$("#s1").textContent=recs.length;$("#s2").textContent=recs.filter(r=>(r.tarih||"").startsWith(mo)).length;$("#s3").textContent=recs.filter(r=>r.tarih===td).length;
+ $("#pl").innerHTML=[...new Set([...L["ARAÇ PLAKALARI"],...recs.map(r=>r.plaka)])].filter(Boolean).map(x=>`<option value="${esc(x)}">`).join("");
+ const f=filt();$("#ls").innerHTML=!ready?'<div class="em">Yükleniyor…</div>':f.length?f.map(card).join(""):'<div class="em">Kayıt bulunamadı.</div>';renderO();
+}
+function csv(){const q=s=>'"'+String(s??"").replace(/"/g,'""')+'"';return "\ufeff"+[K.map(([,h])=>q(h)).join(";"),...filt().map(r=>K.map(([k])=>q(k==="tarih"?fd(r[k]):r[k])).join(";"))].join("\r\n")}
+$("#tg").innerHTML=["Tümü",...TIPS].map((t,i)=>`<button class="chip${i?"":" on"}" data-t="${i?t:""}">${t}</button>`).join("");
+$("#fl").innerHTML='<option value="">Tüm lokasyonlar</option>'+L["LOKASYON"].map(x=>`<option>${x}</option>`).join("");
+$("#fp").innerHTML='<option value="">Tüm personel</option>'+PER.map(x=>`<option>${x}</option>`).join("");
+ft={q:"",t:"",l:"",p:""};
+let orc=[],cv=1,oed=null;Object.assign(LB,{marka:"REGÜLATÖR MARKASI",model:"REGÜLATÖR MODELİ"});
+const OK=[["tarih","TARİH"],["nesne","BAĞLANTI NESNESİ"],["marka","REGÜLATÖR MARKASI"],["model","REGÜLATÖR MODELİ"],["ekip","EKİP ADI"]];
+function formO(r){r=r||{tarih:iso(new Date())};
+ $("#fm").innerHTML=`<h2>${oed?"O-ring kaydını düzenle":"Yeni O-ring değişimi"}</h2><div class="fs"><div class="g2"><label data-k="tarih">${LB.tarih}<input type="date" id="f_tarih"></label><label data-k="nesne">${LB.nesne}<input id="f_nesne" inputmode="numeric" autocomplete="off" placeholder="200 ile başlayan 9 haneli"></label></div><div class="g2">${S("marka",L["TAKILAN REGÜLATÖR MARKA"])}${S("model",L["TAKILAN REGÜLATÖR TİPİ"])}</div>${S("ekip",EKIP)}</div><div class="fa"><button class="btn g" id="cx">Vazgeç</button><button class="btn" id="sv">Kaydet</button></div>`;
+ OK.forEach(([k])=>{$("#f_"+k).value=r[k]||""});
+ $("#fm").onclick=null;$("#cx").onclick=()=>$("#dg").close();$("#sv").onclick=saveO;$("#dg").showModal()}
+async function saveO(){
+ const r={};OK.forEach(([k])=>r[k]=up($("#f_"+k).value||""));r.tarih=$("#f_tarih").value;
+ document.querySelectorAll("#fm label").forEach(l=>l.classList.remove("err"));
+ const miss=OK.map(a=>a[0]).filter(k=>!r[k]);miss.forEach(k=>document.querySelector(`#fm [data-k=${k}]`)?.classList.add("err"));
+ if(miss.length){toast("Eksik alanlar var: "+miss.map(k=>LB[k]).join(", "),1);return}
+ if(!/^200\d{6}$/.test(r.nesne)){document.querySelector("#fm [data-k=nesne]").classList.add("err");toast(/\D/.test(r.nesne)?"Bağlantı nesnesi yalnızca rakamlardan oluşmalı":r.nesne.length!==9?"Bağlantı nesnesi tam 9 rakam olmalı ("+r.nesne.length+" rakam girildi)":"Bağlantı nesnesi 200 ile başlamalı",1);return}
+ const old=orc.find(x=>x.id===oed),id=oed||Date.now().toString(36)+Math.random().toString(36).slice(2,6);r.olusturma=old?.olusturma||Date.now();r.owner="admin";
+ try{$("#sv").disabled=true;await db.collection("oring").doc(id).set(r);open.add(id);$("#dg").close();toast("Kaydedildi ✓")}catch(e){$("#sv").disabled=false;toast("Kaydedilemedi. Bağlantıyı kontrol edip tekrar deneyin.",1)}}
+function fo(){const q=up($("#oq").value||"");return orc.filter(r=>!q||[r.nesne,r.marka,r.model,r.ekip].some(v=>up(String(v||"")).includes(q))).sort((a,b)=>(b.tarih||"").localeCompare(a.tarih||"")||(b.olusturma||0)-(a.olusturma||0))}
+function cardO(r){return `<details data-id="${r.id}"${open.has(r.id)?" open":""}><summary><span><b>${esc(r.nesne)}</b></span><small>${fd(r.tarih)} · ${esc(r.marka)} · ${esc(r.model)}</small></summary><div class="pn"><dl>${row("Tarih",fd(r.tarih))}${row("Bağlantı nesnesi",r.nesne)}${row("Regülatör markası",r.marka)}${row("Regülatör modeli",r.model)}${row("Ekip adı",r.ekip)}</dl>${canW?`<div class="ac"><button class="btn g" data-oed="${r.id}">Düzenle</button>${canDel?`<button class="btn d" data-odl="${r.id}">Sil</button>`:""}</div>`:""}</div></details>`}
+function renderO(){const f=fo();$("#ol").innerHTML=!ready?'<div class="em">Yükleniyor…</div>':f.length?f.map(cardO).join(""):'<div class="em">Kayıt bulunamadı.</div>'}
+function csvO(){const q=s=>'"'+String(s??"").replace(/"/g,'""')+'"';return "\ufeff"+[OK.map(([,h])=>q(h)).join(";"),...fo().map(r=>OK.map(([k])=>q(k==="tarih"?fd(r[k]):r[k])).join(";"))].join("\r\n")}
+$("#oq").oninput=renderO;
+$("#tb").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;cv=+b.dataset.v;document.querySelectorAll("#tb .chip").forEach(c=>c.classList.toggle("on",c===b));$("#v1").classList.toggle("hid",cv!==1);$("#v2").classList.toggle("hid",cv!==2);$("#nw").textContent=cv===1?"+ Yeni kayıt":"+ Yeni O-ring"};
+$("#ol").addEventListener("toggle",e=>{const d=e.target;d.open?open.add(d.dataset.id):open.delete(d.dataset.id)},true);
+$("#ol").onclick=async e=>{const ed=e.target.closest("[data-oed]"),dl=e.target.closest("[data-odl]");
+ if(ed){oed=ed.dataset.oed;formO(orc.find(r=>r.id===oed))}
+ if(dl){if(dl.dataset.c!=="1"){dl.dataset.c="1";dl.textContent="Emin misin? Tekrar dokun";setTimeout(()=>{dl.dataset.c="";dl.textContent="Sil"},3500);return}
+  try{await db.collection("oring").doc(dl.dataset.odl).delete();toast("Silindi")}catch(x){toast("Silinemedi",1)}}};
+$("#q").oninput=e=>{ft.q=e.target.value;render()};$("#fl").onchange=e=>{ft.l=e.target.value;render()};$("#fp").onchange=e=>{ft.p=e.target.value;render()};
+$("#tg").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;ft.t=b.dataset.t;document.querySelectorAll("#tg .chip").forEach(c=>c.classList.toggle("on",c===b));render()};
+$("#nw").onclick=()=>{if(cv===2){oed=null;formO()}else{editing=null;form()}};
+$("#ls").addEventListener("toggle",e=>{const d=e.target;d.open?open.add(d.dataset.id):open.delete(d.dataset.id)},true);
+$("#ls").onclick=async e=>{const ed=e.target.closest("[data-ed]"),dl=e.target.closest("[data-dl]");
+ if(ed){editing=ed.dataset.ed;form(recs.find(r=>r.id===editing))}
+ if(dl){if(dl.dataset.c!=="1"){dl.dataset.c="1";dl.textContent="Emin misin? Tekrar dokun";setTimeout(()=>{dl.dataset.c="";dl.textContent="Sil"},3500);return}
+  try{await db.collection("kayitlar").doc(dl.dataset.dl).delete();toast("Silindi")}catch(x){toast("Silinemedi",1)}}};
+$("#ex").onclick=()=>{const text=cv===2?csvO():csv();const blob=new Blob([text],{type:"text/csv;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=(cv===2?"oring-degisimi-":"regulator-montaj-")+iso(new Date())+".csv";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+
+const adminPassword="Tr402026";
+const supabaseUrl="https://mnixrduxluiuyllswkmj.supabase.co";
+const supabaseKey="sb_publishable_G-e75mHNR1vRKX3Qz_GQNA_VPAonk91";
+const supabaseHeaders={
+  apikey:supabaseKey,
+  Authorization:"Bearer "+supabaseKey,
+  "Content-Type":"application/json"
+};
+db={
+  collection(name){
+    const collection={
+      limit(){return collection},
+      onSnapshot(ok,error){
+        const refresh=async()=>{
+          try{
+            const response=await fetch(supabaseUrl+"/rest/v1/"+name+"?select=id,data&order=created_at.desc",{headers:supabaseHeaders,cache:"no-store"});
+            if(!response.ok)throw new Error("HTTP "+response.status);
+            const rows=await response.json();
+            ok({docs:(rows||[]).map(row=>({id:row.id,data:()=>row.data||{}}))});
+          }catch(e){error?.(e)}
+        };
+        refresh();
+        const timer=setInterval(refresh,3000);
+        return ()=>clearInterval(timer);
+      },
+      doc(id){return{
+        async set(value){
+          const response=await fetch(supabaseUrl+"/rest/v1/"+name,{
+            method:"POST",
+            headers:{...supabaseHeaders,Prefer:"resolution=merge-duplicates,return=minimal"},
+            body:JSON.stringify({id,data:value,updated_at:new Date().toISOString()})
+          });
+          if(!response.ok)throw new Error("HTTP "+response.status);
+        },
+        async delete(){
+          const response=await fetch(supabaseUrl+"/rest/v1/"+name+"?id=eq."+encodeURIComponent(id),{
+            method:"DELETE",headers:supabaseHeaders
+          });
+          if(!response.ok)throw new Error("HTTP "+response.status);
+        }
+      }}
+    };
+    return{
+      limit(){return collection},
+      onSnapshot:collection.onSnapshot,
+      doc:collection.doc
+    }
+  }
+};
+
+$("#logout").onclick=()=>{sessionStorage.removeItem("rmk-auth");$("#app").classList.add("hid");$("#loginScreen").classList.remove("hid");$("#loginUser").value="admin";$("#loginError").textContent=""};
+
+db.collection("kayitlar").limit(1000).onSnapshot(s=>{recs=s.docs.map(d=>({id:d.id,...d.data()}));ready=true;render()},e=>{ready=true;$("#nt").innerHTML='<div class="nt">Kayıtlar okunamadı ('+esc(e.code||"")+" ).</div>";render()});
+db.collection("oring").limit(1000).onSnapshot(s=>{orc=s.docs.map(d=>({id:d.id,...d.data()}));renderO()},e=>{});
+if(sessionStorage.getItem("rmk-auth")==="1"){setTimeout(()=>{$("#loginScreen").classList.add("hid");$("#app").classList.remove("hid")},0)}
+render();
+</script></body></html>
