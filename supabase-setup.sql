@@ -12,15 +12,32 @@ create table if not exists public.oring (
   updated_at timestamptz not null default now()
 );
 
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on public.kayitlar to anon, authenticated;
+grant select, insert, update, delete on public.oring to anon, authenticated;
+
 alter table public.kayitlar enable row level security;
 alter table public.oring enable row level security;
 
+drop policy if exists "Public read kayitlar" on public.kayitlar;
+drop policy if exists "Public insert kayitlar" on public.kayitlar;
+drop policy if exists "Public update kayitlar" on public.kayitlar;
+drop policy if exists "Public delete kayitlar" on public.kayitlar;
 create policy "Public read kayitlar" on public.kayitlar for select using (true);
 create policy "Public insert kayitlar" on public.kayitlar for insert with check (true);
 create policy "Public update kayitlar" on public.kayitlar for update using (true) with check (true);
 create policy "Public delete kayitlar" on public.kayitlar for delete using (true);
 
+drop policy if exists "Public read oring" on public.oring;
+drop policy if exists "Public insert oring" on public.oring;
+drop policy if exists "Public update oring" on public.oring;
+drop policy if exists "Public delete oring" on public.oring;
 create policy "Public read oring" on public.oring for select using (true);
 create policy "Public insert oring" on public.oring for insert with check (true);
 create policy "Public update oring" on public.oring for update using (true) with check (true);
 create policy "Public delete oring" on public.oring for delete using (true);
+
+notify pgrst, 'reload schema';
+
+select to_regclass('public.kayitlar') as kayitlar,
+       to_regclass('public.oring') as oring;
