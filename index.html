@@ -48,20 +48,21 @@ dialog::backdrop{background:#0008}.fm{padding:14px}.fm h2{margin:0 0 8px;font-si
   <form class="login-card" id="loginForm">
     <h2>Giriş</h2>
     <p>Regülatör Montaj Kayıtları</p>
-    <label>Kullanıcı adı<input id="loginUser" value="admin" autocomplete="username"></label>
+    <label>Kullanıcı adı<input id="loginUser" autocomplete="username"></label>
     <label>Parola<input id="loginPass" type="password" autocomplete="current-password"></label>
     <button class="btn" id="loginButton" type="button">Giriş yap</button>
     <p class="login-error" id="loginError" aria-live="polite"></p>
   </form>
 </div>
 <div class="w hid" id="app">
-<div class="top"><h1>Regülatör Montaj Kayıtları</h1><div style="display:flex;gap:8px"><button class="btn g" id="ex">Excel’e aktar</button><button class="btn g logout-btn" id="logout">Çıkış</button><button class="btn" id="nw">+ Yeni kayıt</button></div></div>
+<div class="top"><h1>Regülatör Montaj Kayıtları</h1><div style="display:flex;gap:8px"><button class="btn g hid" id="createUser">+ Kullanıcı oluştur</button><button class="btn g" id="ex">Excel’e aktar</button><button class="btn g logout-btn" id="logout">Çıkış</button><button class="btn" id="nw">+ Yeni kayıt</button></div></div>
 <div class="tg" id="tb"><button class="chip on" data-v="1">Montaj kayıtları</button><button class="chip" data-v="2">O-ring değişimi</button></div><div id="nt"></div><div id="v1"><div class="st"><div><b id="s1">–</b><span>Toplam</span></div><div><b id="s2">–</b><span>Bu ay</span></div><div><b id="s3">–</b><span>Bugün</span></div></div>
 <div class="bar"><input id="q" type="search" placeholder="Plaka, bağlantı nesnesi, seri no, personel ara…"><select id="fl"></select><select id="fp"></select></div>
 <div class="tg" id="tg"></div>
 <div id="ls"><div class="em">Yükleniyor…</div></div></div><div id="v2" class="hid"><div class="bar"><input id="oq" type="search" placeholder="Bağlantı nesnesi, marka, model ara…"></div><div id="ol"><div class="em">Yükleniyor…</div></div></div>
 </div>
 <dialog id="dg"><div class="fm" id="fm"></div></dialog>
+<dialog id="userDlg"><form class="fm" id="userForm"><h2>Yeni kullanıcı</h2><div class="fs"><label>Kullanıcı adı<input id="newUsername" autocomplete="off" minlength="3" maxlength="32" required></label><label>Geçici parola<input id="newPassword" type="password" minlength="10" autocomplete="new-password" required></label><p class="login-error" id="userError" aria-live="polite"></p></div><div class="fa"><button class="btn g" id="userCancel" type="button">Vazgeç</button><button class="btn" id="userSave" type="submit">Kullanıcı oluştur</button></div></form></dialog>
 <div id="ts" class="hid"></div>
 <datalist id="pl"></datalist>
 <script>
@@ -71,7 +72,8 @@ const EKIP=[...Array.from({length:20},(_,i)=>"DNZACL"+String(i+1).padStart(2,"0"
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fd=i=>i?i.split("-").reverse().join("."):"",pad=n=>String(n).padStart(2,"0"),iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 const up=s=>s.toLocaleUpperCase("tr-TR").trim();
-let recs=[],db=null,canW=true,canDel=true,ready=false,open=new Set(),ft="",editing=null;
+let recs=[],db=null,canW=false,canDel=false,ready=false,open=new Set(),ft="",editing=null;
+const authSession={accessToken:null,user:null,isAdmin:false};
 function toast(m,e){const t=$("#ts");t.textContent=m;t.classList.remove("hid");clearTimeout(t.h);t.h=setTimeout(()=>t.classList.add("hid"),e?4500:2200)}
 const opt=(l,v)=>'<option value="">Seçiniz</option>'+l.map(x=>`<option${x===v?" selected":""}>${esc(x)}</option>`).join("");
 const S=(k,l)=>`<label data-k="${k}">${LB[k]}<select id="f_${k}">${opt(l)}</select></label>`;
@@ -103,18 +105,18 @@ async function save(){
  if(!/^\d{9}$/.test(r.nesne)){document.querySelector("#fm [data-k=nesne]").classList.add("err");toast(/\D/.test(r.nesne)?"Bağlantı nesnesi yalnızca rakamlardan oluşmalı":"Bağlantı nesnesi tam 9 rakam olmalı ("+r.nesne.length+" rakam girildi)",1);return}
  const old=recs.find(x=>x.id===editing),id=editing||Date.now().toString(36)+Math.random().toString(36).slice(2,6);
  r.olusturma=old?.olusturma||Date.now();
- r.owner="admin";
+ r.owner_id=old?.owner_id||authSession.user.id;
  try{$("#sv").disabled=true;await db.collection("kayitlar").doc(id).set(r);open.add(id);$("#dg").close();toast("Kaydedildi ✓")}
  catch(e){$("#sv").disabled=false;toast("Kaydedilemedi. Bağlantıyı kontrol edip tekrar deneyin.",1)}
 }
 function filt(){const q=up(ft.q||"");return recs.filter(r=>(!ft.t||r.tip===ft.t)&&(!ft.l||r.lok===ft.l)&&(!ft.p||r.p1===ft.p||r.p2===ft.p)&&(!q||[r.plaka,r.nesne,r.tSeri,r.sSeri,r.p1,r.p2,r.ekip].some(v=>up(String(v||"")).includes(q)))).sort((a,b)=>(b.tarih||"").localeCompare(a.tarih||"")||(b.olusturma||0)-(a.olusturma||0))}
 const row=(a,b)=>b?`<dt>${a}</dt><dd>${esc(b)}</dd>`:"";
-function card(r){const ti=Math.max(0,TIPS.indexOf(r.tip));
+function card(r){const ti=Math.max(0,TIPS.indexOf(r.tip)),editable=authSession.isAdmin||r.owner_id===authSession.user?.id;
  const tk=[row("Tip",r.tTip),row("Marka",r.tMarka),row("Seri no",r.tSeri),row("Üretim yılı",r.tYil)].join(""),sk=[row("Tip",r.sTip),row("Marka",r.sMarka),row("Seri no",r.sSeri)].join("");
  return `<details data-id="${r.id}"${open.has(r.id)?" open":""}><summary><span><b>${esc(r.plaka)}</b><span class="bd t${ti}">${esc(r.tip)}</span></span><small>${fd(r.tarih)} · ${esc(r.lok)} · ${esc(r.nesne)}</small></summary><div class="pn">
  <h4>Genel</h4><dl>${row("Tarih",fd(r.tarih))}${row("Bağlantı nesnesi",r.nesne)}${row("Lokasyon",r.lok)}${row("Neden",r.neden)}${row("Yer tipi regülatör mü",r.yer)}${row("Ekip adı",r.ekip)}${row("1. personel",r.p1)}${row("2. personel",r.p2)}</dl>
  ${tk?`<h4>Takılan regülatör</h4><dl>${tk}</dl>`:""}${sk?`<h4>Sökülen regülatör</h4><dl>${sk}</dl>`:""}
- ${canW?`<div class="ac"><button class="btn g" data-ed="${r.id}">Düzenle</button>${canDel?`<button class="btn d" data-dl="${r.id}">Sil</button>`:""}</div>`:""}</div></details>`}
+ ${canW&&(editable||canDel)?`<div class="ac">${editable?`<button class="btn g" data-ed="${r.id}">Düzenle</button>`:""}${canDel?`<button class="btn d" data-dl="${r.id}">Sil</button>`:""}</div>`:""}</div></details>`}
 function render(){
  const n=new Date(),td=iso(n),mo=td.slice(0,7);$("#s1").textContent=recs.length;$("#s2").textContent=recs.filter(r=>(r.tarih||"").startsWith(mo)).length;$("#s3").textContent=recs.filter(r=>r.tarih===td).length;
  $("#pl").innerHTML=[...new Set([...L["ARAÇ PLAKALARI"],...recs.map(r=>r.plaka)])].filter(Boolean).map(x=>`<option value="${esc(x)}">`).join("");
@@ -137,10 +139,10 @@ async function saveO(){
  const miss=OK.map(a=>a[0]).filter(k=>!r[k]);miss.forEach(k=>document.querySelector(`#fm [data-k=${k}]`)?.classList.add("err"));
  if(miss.length){toast("Eksik alanlar var: "+miss.map(k=>LB[k]).join(", "),1);return}
  if(!/^200\d{6}$/.test(r.nesne)){document.querySelector("#fm [data-k=nesne]").classList.add("err");toast(/\D/.test(r.nesne)?"Bağlantı nesnesi yalnızca rakamlardan oluşmalı":r.nesne.length!==9?"Bağlantı nesnesi tam 9 rakam olmalı ("+r.nesne.length+" rakam girildi)":"Bağlantı nesnesi 200 ile başlamalı",1);return}
- const old=orc.find(x=>x.id===oed),id=oed||Date.now().toString(36)+Math.random().toString(36).slice(2,6);r.olusturma=old?.olusturma||Date.now();r.owner="admin";
+ const old=orc.find(x=>x.id===oed),id=oed||Date.now().toString(36)+Math.random().toString(36).slice(2,6);r.olusturma=old?.olusturma||Date.now();r.owner_id=old?.owner_id||authSession.user.id;
  try{$("#sv").disabled=true;await db.collection("oring").doc(id).set(r);open.add(id);$("#dg").close();toast("Kaydedildi ✓")}catch(e){$("#sv").disabled=false;toast("Kaydedilemedi. Bağlantıyı kontrol edip tekrar deneyin.",1)}}
 function fo(){const q=up($("#oq").value||"");return orc.filter(r=>!q||[r.nesne,r.marka,r.model,r.ekip].some(v=>up(String(v||"")).includes(q))).sort((a,b)=>(b.tarih||"").localeCompare(a.tarih||"")||(b.olusturma||0)-(a.olusturma||0))}
-function cardO(r){return `<details data-id="${r.id}"${open.has(r.id)?" open":""}><summary><span><b>${esc(r.nesne)}</b></span><small>${fd(r.tarih)} · ${esc(r.marka)} · ${esc(r.model)}</small></summary><div class="pn"><dl>${row("Tarih",fd(r.tarih))}${row("Bağlantı nesnesi",r.nesne)}${row("Regülatör markası",r.marka)}${row("Regülatör modeli",r.model)}${row("Ekip adı",r.ekip)}</dl>${canW?`<div class="ac"><button class="btn g" data-oed="${r.id}">Düzenle</button>${canDel?`<button class="btn d" data-odl="${r.id}">Sil</button>`:""}</div>`:""}</div></details>`}
+function cardO(r){const editable=authSession.isAdmin||r.owner_id===authSession.user?.id;return `<details data-id="${r.id}"${open.has(r.id)?" open":""}><summary><span><b>${esc(r.nesne)}</b></span><small>${fd(r.tarih)} · ${esc(r.marka)} · ${esc(r.model)}</small></summary><div class="pn"><dl>${row("Tarih",fd(r.tarih))}${row("Bağlantı nesnesi",r.nesne)}${row("Regülatör markası",r.marka)}${row("Regülatör modeli",r.model)}${row("Ekip adı",r.ekip)}</dl>${canW&&(editable||canDel)?`<div class="ac">${editable?`<button class="btn g" data-oed="${r.id}">Düzenle</button>`:""}${canDel?`<button class="btn d" data-odl="${r.id}">Sil</button>`:""}</div>`:""}</div></details>`}
 function renderO(){const f=fo();$("#ol").innerHTML=!ready?'<div class="em">Yükleniyor…</div>':f.length?f.map(cardO).join(""):'<div class="em">Kayıt bulunamadı.</div>'}
 function csvO(){const q=s=>'"'+String(s??"").replace(/"/g,'""')+'"';return "\ufeff"+[OK.map(([,h])=>q(h)).join(";"),...fo().map(r=>OK.map(([k])=>q(k==="tarih"?fd(r[k]):r[k])).join(";"))].join("\r\n")}
 $("#oq").oninput=renderO;
@@ -160,41 +162,77 @@ $("#ls").onclick=async e=>{const ed=e.target.closest("[data-ed]"),dl=e.target.cl
   try{await db.collection("kayitlar").doc(dl.dataset.dl).delete();toast("Silindi")}catch(x){toast("Silinemedi",1)}}};
 $("#ex").onclick=()=>{const text=cv===2?csvO():csv();const blob=new Blob([text],{type:"text/csv;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=(cv===2?"oring-degisimi-":"regulator-montaj-")+iso(new Date())+".csv";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 
-const adminPassword="Tr402026";
-function attemptLogin(){
-  const user=(document.getElementById("loginUser").value||"").trim().toLowerCase();
-  const pass=(document.getElementById("loginPass").value||"").trim();
-  if(user==="admin"&&pass===adminPassword){
-    document.getElementById("loginScreen").classList.add("hid");
-    document.getElementById("app").classList.remove("hid");
-    document.getElementById("loginPass").value="";
-    document.getElementById("loginError").textContent="";
-    try{
-      sessionStorage.setItem("rmk-auth","1");
-    }catch(error){
-      toast("Giriş yapıldı; bu tarayıcı oturumu hatırlayamayabilir.",1);
-    }
-  }else{
-    document.getElementById("loginError").textContent="Kullanıcı adı veya parola hatalı.";
-  }
-}
-document.getElementById("loginButton").addEventListener("click",attemptLogin);
-document.getElementById("loginForm").addEventListener("submit",event=>{
-  event.preventDefault();
-  attemptLogin();
-});
-["loginUser","loginPass"].forEach(id=>document.getElementById(id).addEventListener("keydown",event=>{
-  if(event.key==="Enter"){event.preventDefault();attemptLogin()}
-}));
 const supabaseUrl="https://mnixrduxluiuyllswkmj.supabase.co";
 const supabaseKey="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1uaXhyZHV4bHVpdXlsbHN3a21qIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyODA4MzQsImV4cCI6MjExMzg1NjgzNH0.7OpE6HWMkGeRXnMvTc9kx3Smuiz2w0Bm_VK_uXLXAu8";
 const supabaseHeaders={
   apikey:supabaseKey,
-  Authorization:"Bearer "+supabaseKey,
   "Content-Type":"application/json",
   "Accept-Profile":"public",
   "Content-Profile":"public"
 };
+const authHeaders=()=>({...supabaseHeaders,Authorization:"Bearer "+authSession.accessToken});
+const edgeHeaders=()=>({apikey:supabaseKey,Authorization:"Bearer "+authSession.accessToken,"Content-Type":"application/json"});
+let dataUnsubscribers=[];
+async function attemptLogin(){
+  const username=(document.getElementById("loginUser").value||"").trim().toLowerCase();
+  const password=document.getElementById("loginPass").value||"";
+  const button=document.getElementById("loginButton");
+  const errorLabel=document.getElementById("loginError");
+  errorLabel.textContent="";
+  if(!/^[a-z0-9._-]{3,32}$/.test(username)){
+    errorLabel.textContent="Kullanıcı adı 3-32 karakter olmalı; İngilizce harf, rakam, nokta, _ veya - kullanın.";
+    return;
+  }
+  if(!password){errorLabel.textContent="Parola girin.";return}
+  button.disabled=true;
+  try{
+    const response=await fetch(supabaseUrl+"/auth/v1/token?grant_type=password",{
+      method:"POST",headers:{apikey:supabaseKey,"Content-Type":"application/json"},
+      body:JSON.stringify({email:username+"@users.regulator.invalid",password})
+    });
+    const result=await response.json();
+    if(!response.ok||!result.access_token||!result.user)throw new Error("Kullanıcı adı veya parola hatalı.");
+    authSession.accessToken=result.access_token;
+    authSession.user=result.user;
+    const roleResponse=await fetch(supabaseUrl+"/rest/v1/rpc/is_admin",{
+      method:"POST",headers:authHeaders(),body:"{}"
+    });
+    if(!roleResponse.ok)throw new Error("Rol ayarları eksik. Yönetici kurulum SQL’ini çalıştırın.");
+    authSession.isAdmin=!!(await roleResponse.json());
+    canW=true;canDel=authSession.isAdmin;ready=false;
+    $("#createUser").classList.toggle("hid",!authSession.isAdmin);
+    $("#loginScreen").classList.add("hid");$("#app").classList.remove("hid");
+    $("#loginPass").value="";
+    startDataSubscriptions();
+  }catch(e){
+    authSession.accessToken=null;authSession.user=null;authSession.isAdmin=false;
+    errorLabel.textContent=e.message||"Giriş yapılamadı. Bağlantıyı kontrol edin.";
+  }finally{button.disabled=false}
+}
+$("#loginButton").addEventListener("click",attemptLogin);
+$("#loginForm").addEventListener("submit",event=>{event.preventDefault();attemptLogin()});
+["loginUser","loginPass"].forEach(id=>document.getElementById(id).addEventListener("keydown",event=>{
+  if(event.key==="Enter"){event.preventDefault();attemptLogin()}
+}));
+$("#createUser").onclick=()=>{if(!authSession.isAdmin)return;$("#userError").textContent="";$("#userForm").reset();$("#userDlg").showModal()};
+$("#userCancel").onclick=()=>$("#userDlg").close();
+$("#userForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  if(!authSession.isAdmin){$("#userError").textContent="Yalnızca yönetici kullanıcı oluşturabilir.";return}
+  const username=$("#newUsername").value.trim().toLowerCase(),password=$("#newPassword").value;
+  if(!/^[a-z0-9._-]{3,32}$/.test(username)){ $("#userError").textContent="Kullanıcı adı 3-32 karakter olmalı; İngilizce harf, rakam, nokta, _ veya - kullanın.";return}
+  if(password.length<10){$("#userError").textContent="Parola en az 10 karakter olmalı.";return}
+  $("#userSave").disabled=true;$("#userError").textContent="";
+  try{
+    const response=await fetch(supabaseUrl+"/functions/v1/admin-create-user",{
+      method:"POST",headers:edgeHeaders(),body:JSON.stringify({username,password})
+    });
+    const result=await response.json();
+    if(!response.ok)throw new Error(result.error||"Kullanıcı oluşturulamadı.");
+    $("#userDlg").close();toast("Kullanıcı oluşturuldu ✓");
+  }catch(e){$("#userError").textContent=e.message||"Kullanıcı oluşturulamadı."}
+  finally{$("#userSave").disabled=false}
+});
 db={
   collection(name){
     const collection={
@@ -202,10 +240,10 @@ db={
       onSnapshot(ok,error){
         const refresh=async()=>{
           try{
-            const response=await fetch(supabaseUrl+"/rest/v1/"+name+"?select=id,data&order=created_at.desc",{headers:supabaseHeaders,cache:"no-store"});
+            const response=await fetch(supabaseUrl+"/rest/v1/"+name+"?select=id,owner_id,data&order=created_at.desc",{headers:authHeaders(),cache:"no-store"});
             if(!response.ok)throw new Error("HTTP "+response.status);
             const rows=await response.json();
-            ok({docs:(rows||[]).map(row=>({id:row.id,data:()=>row.data||{}}))});
+            ok({docs:(rows||[]).map(row=>({id:row.id,data:()=>({...row.data,owner_id:row.owner_id})}))});
           }catch(e){error?.(e)}
         };
         refresh();
@@ -214,16 +252,17 @@ db={
       },
       doc(id){return{
         async set(value){
-          const response=await fetch(supabaseUrl+"/rest/v1/"+name,{
+          const {owner_id,...recordData}=value;
+          const response=await fetch(supabaseUrl+"/rest/v1/"+name+"?on_conflict=id",{
             method:"POST",
-            headers:{...supabaseHeaders,Prefer:"resolution=merge-duplicates,return=minimal"},
-            body:JSON.stringify({id,data:value,updated_at:new Date().toISOString()})
+            headers:{...authHeaders(),Prefer:"resolution=merge-duplicates,return=minimal"},
+            body:JSON.stringify({id,owner_id,data:recordData,updated_at:new Date().toISOString()})
           });
           if(!response.ok)throw new Error("HTTP "+response.status);
         },
         async delete(){
           const response=await fetch(supabaseUrl+"/rest/v1/"+name+"?id=eq."+encodeURIComponent(id),{
-            method:"DELETE",headers:supabaseHeaders
+            method:"DELETE",headers:authHeaders()
           });
           if(!response.ok)throw new Error("HTTP "+response.status);
         }
@@ -237,10 +276,21 @@ db={
   }
 };
 
-$("#logout").onclick=()=>{$("#app").classList.add("hid");$("#loginScreen").classList.remove("hid");$("#loginUser").value="admin";$("#loginPass").value="";$("#loginError").textContent="";try{sessionStorage.removeItem("rmk-auth")}catch(error){toast("Oturum bu tarayıcıda saklanmıyor.",1)}};
-
-db.collection("kayitlar").limit(1000).onSnapshot(s=>{recs=s.docs.map(d=>({id:d.id,...d.data()}));ready=true;render()},e=>{ready=true;$("#nt").innerHTML='<div class="nt">Kayıtlar okunamadı ('+esc(e.code||"")+" ).</div>";render()});
-db.collection("oring").limit(1000).onSnapshot(s=>{orc=s.docs.map(d=>({id:d.id,...d.data()}));renderO()},e=>{});
-try{if(sessionStorage.getItem("rmk-auth")==="1"){setTimeout(()=>{$("#loginScreen").classList.add("hid");$("#app").classList.remove("hid")},0)}}catch(error){}
+function stopDataSubscriptions(){dataUnsubscribers.forEach(unsubscribe=>unsubscribe());dataUnsubscribers=[]}
+function startDataSubscriptions(){
+  stopDataSubscriptions();
+  dataUnsubscribers.push(db.collection("kayitlar").limit(1000).onSnapshot(s=>{
+    recs=s.docs.map(d=>({id:d.id,...d.data()}));ready=true;render()
+  },e=>{ready=true;$("#nt").innerHTML='<div class="nt">Kayıtlar okunamadı ('+esc(e.message||"").replace(/^HTTP /,"HTTP ")+').</div>';render()}));
+  dataUnsubscribers.push(db.collection("oring").limit(1000).onSnapshot(s=>{
+    orc=s.docs.map(d=>({id:d.id,...d.data()}));renderO()
+  },e=>{toast("O-ring kayıtları okunamadı: "+(e.message||"erişim hatası"),1)}));
+}
+$("#logout").onclick=()=>{
+  stopDataSubscriptions();authSession.accessToken=null;authSession.user=null;authSession.isAdmin=false;
+  recs=[];orc=[];canW=false;canDel=false;ready=false;$("#createUser").classList.add("hid");
+  $("#app").classList.add("hid");$("#loginScreen").classList.remove("hid");
+  $("#loginUser").value="";$("#loginPass").value="";$("#loginError").textContent="";
+};
 render();
 </script></body></html>
