@@ -165,11 +165,15 @@ function attemptLogin(){
   const user=(document.getElementById("loginUser").value||"").trim().toLowerCase();
   const pass=(document.getElementById("loginPass").value||"").trim();
   if(user==="admin"&&pass===adminPassword){
-    sessionStorage.setItem("rmk-auth","1");
     document.getElementById("loginScreen").classList.add("hid");
     document.getElementById("app").classList.remove("hid");
     document.getElementById("loginPass").value="";
     document.getElementById("loginError").textContent="";
+    try{
+      sessionStorage.setItem("rmk-auth","1");
+    }catch(error){
+      toast("Giriş yapıldı; bu tarayıcı oturumu hatırlayamayabilir.",1);
+    }
   }else{
     document.getElementById("loginError").textContent="Kullanıcı adı veya parola hatalı.";
   }
@@ -233,10 +237,10 @@ db={
   }
 };
 
-$("#logout").onclick=()=>{sessionStorage.removeItem("rmk-auth");$("#app").classList.add("hid");$("#loginScreen").classList.remove("hid");$("#loginUser").value="admin";$("#loginError").textContent=""};
+$("#logout").onclick=()=>{$("#app").classList.add("hid");$("#loginScreen").classList.remove("hid");$("#loginUser").value="admin";$("#loginPass").value="";$("#loginError").textContent="";try{sessionStorage.removeItem("rmk-auth")}catch(error){toast("Oturum bu tarayıcıda saklanmıyor.",1)}};
 
 db.collection("kayitlar").limit(1000).onSnapshot(s=>{recs=s.docs.map(d=>({id:d.id,...d.data()}));ready=true;render()},e=>{ready=true;$("#nt").innerHTML='<div class="nt">Kayıtlar okunamadı ('+esc(e.code||"")+" ).</div>";render()});
 db.collection("oring").limit(1000).onSnapshot(s=>{orc=s.docs.map(d=>({id:d.id,...d.data()}));renderO()},e=>{});
-if(sessionStorage.getItem("rmk-auth")==="1"){setTimeout(()=>{$("#loginScreen").classList.add("hid");$("#app").classList.remove("hid")},0)}
+try{if(sessionStorage.getItem("rmk-auth")==="1"){setTimeout(()=>{$("#loginScreen").classList.add("hid");$("#app").classList.remove("hid")},0)}}catch(error){}
 render();
 </script></body></html>
