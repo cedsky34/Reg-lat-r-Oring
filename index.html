@@ -48,10 +48,10 @@ dialog::backdrop{background:#0008}.fm{padding:14px}.fm h2{margin:0 0 8px;font-si
   <form class="login-card" id="loginForm">
     <h2>Giriş</h2>
     <p>Regülatör Montaj Kayıtları</p>
-    <label>Kullanıcı adı<input id="loginUser" value="admin" autocomplete="username" required></label>
-    <label>Parola<input id="loginPass" type="password" autocomplete="current-password" required></label>
-    <button class="btn" id="loginButton" type="submit">Giriş yap</button>
-    <p class="login-error" id="loginError"></p>
+    <label>Kullanıcı adı<input id="loginUser" value="admin" autocomplete="username"></label>
+    <label>Parola<input id="loginPass" type="password" autocomplete="current-password"></label>
+    <button class="btn" id="loginButton" type="button">Giriş yap</button>
+    <p class="login-error" id="loginError" aria-live="polite"></p>
   </form>
 </div>
 <div class="w hid" id="app">
@@ -174,10 +174,14 @@ function attemptLogin(){
     document.getElementById("loginError").textContent="Kullanıcı adı veya parola hatalı.";
   }
 }
+document.getElementById("loginButton").addEventListener("click",attemptLogin);
 document.getElementById("loginForm").addEventListener("submit",event=>{
   event.preventDefault();
   attemptLogin();
 });
+["loginUser","loginPass"].forEach(id=>document.getElementById(id).addEventListener("keydown",event=>{
+  if(event.key==="Enter"){event.preventDefault();attemptLogin()}
+}));
 const supabaseUrl="https://mnixrduxluiuyllswkmj.supabase.co";
 const supabaseKey="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1uaXhyZHV4bHVpdXlsbHN3a21qIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyODA4MzQsImV4cCI6MjExMzg1NjgzNH0.7OpE6HWMkGeRXnMvTc9kx3Smuiz2w0Bm_VK_uXLXAu8";
 const supabaseHeaders={
